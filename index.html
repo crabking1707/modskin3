@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mod Link Hub - Direct & Resolver</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Mod Link Hub</h1>
+      <p class="subtitle">Quản lý link gốc iOS / Android và gọi API giải link rút gọn.</p>
+    </header>
+
+    <section class="card" id="preset-section">
+      <div class="section-head">
+        <h2>Preset đã lưu (config.json)</h2>
+        <span id="api-badge" class="badge badge-warn">API: Chưa cấu hình</span>
+      </div>
+      <div id="preset-list" class="preset-list">Đang tải config.json...</div>
+    </section>
+
+    <section class="card">
+      <h2>Tách link nhanh từ mô tả YouTube</h2>
+      <textarea
+        id="desc-input"
+        rows="6"
+        placeholder="Dán phần mô tả video YouTube chứa adr:, ios:, resources: vào đây..."
+      ></textarea>
+      <div class="actions">
+        <button id="btn-parse" type="button">Tách link</button>
+        <button id="btn-clear" type="button" class="secondary">Xóa</button>
+      </div>
+      <div id="parsed-output" class="output"></div>
+    </section>
+
+    <section class="card">
+      <h2>Log trạng thái</h2>
+      <pre id="status-log" class="log">[init] Sẵn sàng.</pre>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

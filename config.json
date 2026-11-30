@@ -1,0 +1,26 @@
+{
+  "resolverApiEndpoint": null,
+  "resolverApiNote": "UNSET: Dien URL API backend cua ban (vd: https://your-worker.workers.dev/resolve?url=) neu muon goi giai link tu dong.",
+  "presets": [
+    {
+      "id": "KMxf8avgSbg",
+      "title": "[mod ios+adr] | mod skin Ngộ Không Vô Tướng V1 | mod skin lẻ lq",
+      "videoUrl": "http://www.youtube.com/watch?v=KMxf8avgSbg",
+      "publishDate": "2026-11-21",
+      "targets": {
+        "adr": {
+          "shortUrl": "https://link4m.net/9B3mguDo",
+          "directUrl": null
+        },
+        "ios": {
+          "shortUrl": "https://link4m.net/uvHf8",
+          "directUrl": null
+        },
+        "resources": {
+          "shortUrl": "https://link4m.org/ZlWMO",
+          "directUrl": null
+        }
+      }
+    }
+  ]
+}
