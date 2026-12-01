@@ -5,6 +5,7 @@ import requests
 from lqm_crypto import decode_game_file
 
 KW_RE = re.compile(rb"(?:SetAssetBundleDecryptKey|DecryptKey|ArchiveStorage|UnityCN|key_sig)", re.I)
+RAW16_RE = re.compile(rb"(?s).{16}")
 
 def dl(url, dst):
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -52,7 +53,7 @@ def run_bf(asm, fp, ks, ds, raw=False):
     kw = {}
     sig = inspect.signature(asm.brute_force_key)
     if "verbose" in sig.parameters: kw["verbose"] = False
-    if raw and "pattern" in sig.parameters: kw["pattern"] = rb"[\x00-\xff]{16}"
+    if raw and "pattern" in sig.parameters: kw["pattern"] = RAW16_RE
     res = asm.brute_force_key(str(fp), ks, ds, **kw) or []
     items = res if isinstance(res, (list, tuple, set)) else [res]
     return [x.encode() if isinstance(x, str) else x for x in items if len(x) == 16]
@@ -111,11 +112,16 @@ def main():
                 for m in KW_RE.finditer(sd):
                     if len(lrep["keyword_hits"]) < 40:
                         lrep["keyword_hits"].append({"sec": sn, "off": hex(m.start()), "txt": sd[max(0, m.start()-20):m.end()+50].decode("latin-1", "replace")})
-                sf = work / f"u{sn}.bin"; sf.write_bytes(sd)
-                hits = run_bf(asm, sf, ks, ds, raw=True)
-                lrep["sections"][sn] = {"bytes": len(sd), "hits": len(hits)}
-                for h in hits: rep["found_keys"].append({"src": f"libunity:{sn}", "hex": h.hex(), "ascii": h.decode("latin-1")})
-                sf.unlink(missing_ok=True)
+                sec_hits = []
+                for off in (0, 4, 8, 12):
+                    if len(sd) - off < 16: continue
+                    sf = work / f"u{sn}_{off}.bin"; sf.write_bytes(sd[off:])
+                    for h in run_bf(asm, sf, ks, ds, raw=True):
+                        if h not in sec_hits: sec_hits.append(h)
+                    sf.unlink(missing_ok=True)
+                    if sec_hits: break
+                lrep["sections"][sn] = {"bytes": len(sd), "hits": len(sec_hits)}
+                for h in sec_hits: rep["found_keys"].append({"src": f"libunity:{sn}", "hex": h.hex(), "ascii": h.decode("latin-1")})
             rep["libunity_scan"] = lrep
 
     if rep["found_keys"]: rep["status"] = "FOUND"
