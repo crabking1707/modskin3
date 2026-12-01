@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "description": "Cau hinh anh xa skin VGVD -> LQM. Chay che do 'inspect' truoc de dien chinh xac thong so ban build.",
+    "target_lqm_build": "UNKNOWN_FILL_AFTER_INSPECT",
+    "target_unity_version": null
+  },
+  "source": {
+    "hero_id": "195",
+    "skin_id": "19501"
+  },
+  "target": {
+    "hero_id": "2194",
+    "skin_id": "219401",
+    "hero_slug": "billow"
+  },
+  "filename_replacements": {
+    "19501": "219401",
+    "195_": "2194_"
+  },
+  "container_path_replacements": {
+    "prefab_characters/195": "prefab_characters/2194"
+  },
+  "shader_name_map": {
+    "REPLACE_WITH_VGVD_SHADER_NAME": "REPLACE_WITH_LQM_SHADER_NAME"
+  },
+  "age_bytes_string_replacements": {
+    "prefab_skill_effects/hero_skill_effects/195": "prefab_skill_effects/hero_skill_effects/2194"
+  }
+}
