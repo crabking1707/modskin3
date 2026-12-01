@@ -1,0 +1,36 @@
+name: Deep Scan UnityCN Key v4 (Lua + libunity)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_zip_url:
+        description: "Link ZIP chua KernelLua.pkg.bytes va StableSystems_3.pkg.bytes"
+        type: string
+        required: false
+        default: "https://github.com/crabking1707/modskin3/releases/download/1.0/billow.v.nh.linh.h.n-androi.zip"
+      libunity_url:
+        description: "Link truc tiep libunity.so (hoac ZIP/APK chua no)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deep-scan-v4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip && pip install -r scripts/requirements.txt
+      - env:
+          B_URL: ${{ inputs.bundle_zip_url }}
+          U_URL: ${{ inputs.libunity_url }}
+        run: python scripts/scan_deep_v4.py --bundle-zip-url "$B_URL" --libunity-url "$U_URL" --output-dir output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unitycn-deep-v4-report
+          path: output/unitycn_deep_v4_report.json
+          retention-days: 7
