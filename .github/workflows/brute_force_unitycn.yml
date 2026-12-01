@@ -1,0 +1,86 @@
+name: Brute-Force UnityCN Key (LQM 1.64.1)
+
+on:
+  workflow_dispatch:
+    inputs:
+      metadata_url:
+        description: "Link truc tiep global-metadata.dat (hoac file .zip chua no)"
+        type: string
+        required: false
+        default: ""
+      libunity_url:
+        description: "Link truc tiep libunity.so (hoac file .zip chua no)"
+        type: string
+        required: false
+        default: ""
+      libil2cpp_url:
+        description: "Link truc tiep libil2cpp.so (tuy chon, de trong neu chua can)"
+        type: string
+        required: false
+        default: ""
+      apk_or_pack_url:
+        description: "Hoac dan 1 link APK/XAPK/ZIP chua chung ca 3 tep tren (tu dong giai nen)"
+        type: string
+        required: false
+        default: ""
+      sample_bundle_zip_url:
+        description: "Link ZIP chua .assetbundle ma hoa de test giai ma truc tiep (tuy chon)"
+        type: string
+        required: false
+        default: "https://github.com/crabking1707/modskin3/releases/download/1.0/billow.v.nh.linh.h.n-androi.zip"
+      deep_scan:
+        description: "Bat quet sau hex32 + 16 byte tho quanh chuoi UnityCN (cham hon)"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  brute-force-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r scripts/requirements.txt
+
+      - name: Run UnityCN brute-force scanner
+        env:
+          INPUT_METADATA_URL: ${{ inputs.metadata_url }}
+          INPUT_LIBUNITY_URL: ${{ inputs.libunity_url }}
+          INPUT_LIBIL2CPP_URL: ${{ inputs.libil2cpp_url }}
+          INPUT_APK_URL: ${{ inputs.apk_or_pack_url }}
+          INPUT_SAMPLE_BUNDLE_URL: ${{ inputs.sample_bundle_zip_url }}
+          INPUT_DEEP_SCAN: ${{ inputs.deep_scan }}
+        run: |
+          DEEP_FLAG=""
+          if [ "$INPUT_DEEP_SCAN" = "true" ]; then
+            DEEP_FLAG="--deep-scan"
+          fi
+          python scripts/brute_force_unitycn.py \
+            --sigs-json config/lqm_1641_sigs.json \
+            --metadata-url "$INPUT_METADATA_URL" \
+            --libunity-url "$INPUT_LIBUNITY_URL" \
+            --libil2cpp-url "$INPUT_LIBIL2CPP_URL" \
+            --apk-url "$INPUT_APK_URL" \
+            --sample-bundle-zip-url "$INPUT_SAMPLE_BUNDLE_URL" \
+            --output-dir output \
+            $DEEP_FLAG
+
+      - name: Upload key report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unitycn-key-report
+          path: |
+            output/unitycn_key_report.json
+            output/FOUND_UNITYCN_KEY.txt
+          if-no-files-found: warn
+          retention-days: 7
