@@ -1,0 +1,68 @@
+name: VGVD to LQM Skin Porter
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Chon che do: inspect (soi file & shader) hoac port (chuyen doi)"
+        type: choice
+        required: true
+        default: "inspect"
+        options:
+          - inspect
+          - port
+      job_name:
+        description: "Ten goi xuat ra (khong dau, vd: billow_check)"
+        type: string
+        required: true
+        default: "billow_check"
+      source_zip_url:
+        description: "Link truc tiep file ZIP nguon (GitHub Releases / direct link)"
+        type: string
+        required: true
+      lqm_ref_zip_url:
+        description: "Link file ZIP LQM mau de doi chieu (tuy chon, dung cho che do inspect)"
+        type: string
+        required: false
+        default: ""
+      mapping_file:
+        description: "Duong dan file JSON anh xa trong repo"
+        type: string
+        required: false
+        default: "config/skin_mapping.example.json"
+
+permissions:
+  contents: read
+
+jobs:
+  run-porter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r scripts/requirements.txt
+
+      - name: Run VGVD to LQM pipeline
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_JOB_NAME: ${{ inputs.job_name }}
+          INPUT_SOURCE_URL: ${{ inputs.source_zip_url }}
+          INPUT_REF_URL: ${{ inputs.lqm_ref_zip_url }}
+          INPUT_MAPPING: ${{ inputs.mapping_file }}
+        run: python scripts/port_pipeline.py --mode "$INPUT_MODE" --job-name "$INPUT_JOB_NAME" --source-url "$INPUT_SOURCE_URL" --ref-url "$INPUT_REF_URL" --mapping "$INPUT_MAPPING" --output-dir output
+
+      - name: Upload results as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.job_name }}-${{ inputs.mode }}-result
+          path: |
+            output/*.json
+            output/*.zip
+          retention-days: 7
