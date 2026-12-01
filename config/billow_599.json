@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "description": "Cau hinh anh xa da cap nhat theo du lieu xac minh tu billow_check-inspect-result.zip (LQM 1.64.1).",
+    "target_lqm_build": "1.64.1",
+    "target_unity_version": null,
+    "unitycn_decrypt_key": null,
+    "zstd_dict_path": "config/zstd_dict_0B4355E7.bin",
+    "strip_top_wrapper_before": "Resources/"
+  },
+  "source": {
+    "hero_id": "599",
+    "hero_code": "599_lvmeng",
+    "note": "Thay bang ActorID/ma tuong VGVD nguon khi port tu file VGVD goc"
+  },
+  "target": {
+    "hero_id": "599",
+    "hero_code": "599_lvmeng",
+    "hero_slug": "billow"
+  },
+  "filename_replacements": {},
+  "container_path_replacements": {},
+  "shader_name_map": {},
+  "xml_and_text_replacements": {}
+}
