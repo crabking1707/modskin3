@@ -1,0 +1,44 @@
+{
+  "game": "Arena of Valor / Lien Quan Mobile",
+  "version": "1.64.1",
+  "unity_version": "2022.3.5f1",
+  "source_report": "billow_check_source_inspect.json",
+  "signatures": [
+    {
+      "bundle": "599_lvmeng_icon.assetbundle",
+      "size_bytes": 29920,
+      "key_sig_hex": "86db8597cca6015ab45e47087e9a50b3",
+      "data_sig_hex": "a0d315cb7bd64c97f20f5d0da09b4c05"
+    },
+    {
+      "bundle": "1118_sunshangxiang_icon_bust.assetbundle",
+      "size_bytes": 714833,
+      "key_sig_hex": "8e9dec10ba5881d55132fd66bacae1ab",
+      "data_sig_hex": "0631be48af5c3ae9dda71ce6467584b4"
+    },
+    {
+      "bundle": "599_lvmeng_battleskill_low.assetbundle",
+      "size_bytes": 7268139,
+      "key_sig_hex": "411486a6c26fe44cc94f7d74da4ed3f1",
+      "data_sig_hex": "557bc50ee0a07245858f3aa54634ca45"
+    },
+    {
+      "bundle": "599_lvmeng_battle_base_low.assetbundle",
+      "size_bytes": 9573915,
+      "key_sig_hex": "58ecb808e53d31b7f4a4fb4d0cb2ae43",
+      "data_sig_hex": "47a06eddd78af109998e2b6ffe821c7a"
+    },
+    {
+      "bundle": "599_lvmeng_battle_base.assetbundle",
+      "size_bytes": 35388131,
+      "key_sig_hex": "d86358e961bb5528e3a4737a8778a161",
+      "data_sig_hex": "41985b80eb6932ab2729c0f210f1a006"
+    },
+    {
+      "bundle": "599_lvmeng_show_base.assetbundle",
+      "size_bytes": 46555256,
+      "key_sig_hex": "e3429495d8427b7c597add1397538cb8",
+      "data_sig_hex": "01adc1045b01e7a18efe84e2af0b124c"
+    }
+  ]
+}
